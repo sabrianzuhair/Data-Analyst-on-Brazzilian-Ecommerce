@@ -2,7 +2,9 @@
 
 An end-to-end analysis of ~99,000 orders from Olist, a Brazilian e-commerce marketplace (2016–2018): data cleaning, exploratory analysis, hypothesis testing, customer segmentation, and an interactive Streamlit dashboard.
 
-**Headline result:** a late order is **5.1x more likely to get a 1–2★ review**, even after controlling for price, freight, basket size, and region. Price and freight cost barely matter.
+**[Open the live dashboard →](https://data-analyst-on-brazzilian-ecommerce-afbfg3chsvx3gnxery2nvx.streamlit.app/)**
+
+**Headline result:** a late order has **5.1x the odds of getting a 1–2★ review**, even after controlling for price, freight, basket size, and region. Price and freight cost barely matter.
 
 ![Average review by delivery delay](images/11_review_by_delay.png)
 
@@ -59,15 +61,17 @@ An end-to-end analysis of ~99,000 orders from Olist, a Brazilian e-commerce mark
 
 ## Dashboard
 
-![Dashboard: delivery and reviews tab](images/dashboard_delivery.png)
+**Live:** [data-analyst-on-brazzilian-ecommerce.streamlit.app](https://data-analyst-on-brazzilian-ecommerce-afbfg3chsvx3gnxery2nvx.streamlit.app/)
+
+[![Dashboard: delivery and reviews tab](images/dashboard_delivery.png)](https://data-analyst-on-brazzilian-ecommerce-afbfg3chsvx3gnxery2nvx.streamlit.app/)
 
 Three tabs (**Sales**, **Delivery & reviews**, **Customer segments**) share one filter row. Chart titles are recalculated for the current filter, e.g. selecting the state AL changes the headline to *"24.0% of delivered orders arrived late…"*.
 
 ## Run it locally
 
 ```bash
-git clone <this-repo-url>
-cd "Brazillian Ecommerce Analyst"
+git clone https://github.com/sabrianzuhair/Data-Analyst-on-Brazzilian-Ecommerce.git
+cd Data-Analyst-on-Brazzilian-Ecommerce
 pip install -r requirements.txt
 
 streamlit run dashboard/app.py
@@ -75,7 +79,7 @@ streamlit run dashboard/app.py
 
 The dashboard reads the cleaned Parquet files already included in `Dataset/cleaned/`.
 
-To reproduce the full pipeline, download the [Olist dataset from Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the CSVs into `Dataset/brazzilian_Ecommerce/`, then run the notebooks in order: cleaning → EDA → statistical analysis → segmentation.
+To reproduce the full pipeline, install the notebook dependencies with `pip install -r requirements-notebooks.txt`, download the [Olist dataset from Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the CSVs into `Dataset/brazzilian_Ecommerce/`, then run the notebooks in order: cleaning → EDA → statistical analysis → segmentation.
 
 ## Project structure
 
@@ -92,7 +96,8 @@ To reproduce the full pipeline, download the [Olist dataset from Kaggle](https:/
 │   └── cleaned/                # Parquet outputs used by the notebooks and dashboard
 ├── images/                     # charts exported by the notebooks
 ├── .streamlit/config.toml      # dashboard theme
-└── requirements.txt
+├── requirements.txt            # dashboard dependencies (used by Streamlit Cloud)
+└── requirements-notebooks.txt  # full environment for the notebooks
 ```
 
 ## Tools
