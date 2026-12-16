@@ -1,0 +1,69 @@
+# ============================================================
+# Data
+# ============================================================
+# Raw Olist dataset (~120 MB): download from Kaggle instead
+# https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+Dataset/brazzilian_Ecommerce/
+
+# Cleaned CSVs duplicate the Parquet files and are too large for GitHub.
+# The Parquet files (each < 20 MB) stay tracked so the Streamlit dashboard
+# can run when deployed without re-running the cleaning notebook.
+Dataset/cleaned/*.csv
+
+# Local databases (DuckDB / SQLite)
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# ============================================================
+# Jupyter
+# ============================================================
+.ipynb_checkpoints/
+
+# ============================================================
+# Streamlit
+# ============================================================
+.streamlit/secrets.toml
+
+# ============================================================
+# Secrets
+# ============================================================
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+kaggle.json
+
+# ============================================================
+# Editors & OS
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Tools
+# ============================================================
+.claude/settings.local.json
+graphify-out/
